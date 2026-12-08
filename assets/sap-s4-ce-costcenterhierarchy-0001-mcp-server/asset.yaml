@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-ce-costcenterhierarchy-0001-mcp-server
+  description: Exposes SAP S/4HANA Cost Center Hierarchy data as read-only MCP tools via the CE_COSTCENTERHIERARCHY_0001 OData API
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+
+requires:
+  - name: CE_COSTCENTERHIERARCHY_0001
+    kind: api
+    ordId: sap.s4:apiResource:CE_COSTCENTERHIERARCHY_0001:v1
+
+provides:
+  apis:
+    - name: sap-s4-ce-costcenterhierarchy-0001-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:cost-center-agent-33dc7.sap-s4-ce-costcenterhierarchy-0001-mcp-server:v1

@@ -1,0 +1,603 @@
+{
+  "servers": {
+    "sap-s4-ce-costcenter-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "Exposes SAP S/4HANA Cost Center master data as read-only MCP tools via the CE_COSTCENTER_0001 OData API",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service. Returns metadata in XML format for schema discovery.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "Filter to reduce metadata returned"
+              }
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"1.0\" xmlns:edmx=\"http://schemas.microsoft.com/ado/2007/06/edmx\"><edmx:DataServices><Schema Namespace=\"sap_self\" xmlns=\"http://schemas.microsoft.com/ado/2008/09/edm\"><EntityType Name=\"CostCenter_Type\"><Key><PropertyRef Name=\"ControllingArea\"/><PropertyRef Name=\"CostCenter\"/><PropertyRef Name=\"ValidityEndDate\"/></Key><Property Name=\"ControllingArea\" Type=\"Edm.String\" Nullable=\"false\" MaxLength=\"4\"/><Property Name=\"CostCenter\" Type=\"Edm.String\" Nullable=\"false\" MaxLength=\"10\"/><Property Name=\"ValidityEndDate\" Type=\"Edm.DateTime\" Nullable=\"false\"/><Property Name=\"ValidityStartDate\" Type=\"Edm.DateTime\"/><Property Name=\"CompanyCode\" Type=\"Edm.String\" MaxLength=\"4\"/><Property Name=\"CostCenterCategory\" Type=\"Edm.String\" MaxLength=\"1\"/><Property Name=\"HierarchyNode\" Type=\"Edm.String\" MaxLength=\"12\"/><Property Name=\"CostCtrResponsiblePersonName\" Type=\"Edm.String\" MaxLength=\"20\"/><Property Name=\"CostCenterIsBlocked\" Type=\"Edm.Boolean\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "list_a_costcenter_2_for_sap_self": {
+          "description": "Retrieve a list of cost centers from the A_CostCenter_2 collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "OData $select to choose specific fields"},
+              "orderby": {"type": "string", "description": "OData $orderby for sorting"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
+              "skip": {"type": "integer", "description": "Number of results to skip"},
+              "expand": {"type": "string", "description": "OData $expand for navigation properties"},
+              "count": {"type": "boolean", "description": "Include total count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ControllingArea": "1000",
+                "CostCenter": "10001000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ValidityStartDate": "/Date(0)/",
+                "CompanyCode": "1000",
+                "CostCenterCategory": "F",
+                "HierarchyNode": "H1000",
+                "CostCtrResponsiblePersonName": "John Smith",
+                "CostCenterIsBlocked": false
+              },
+              {
+                "ControllingArea": "1000",
+                "CostCenter": "10002000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ValidityStartDate": "/Date(0)/",
+                "CompanyCode": "1000",
+                "CostCenterCategory": "A",
+                "HierarchyNode": "H1000",
+                "CostCtrResponsiblePersonName": "Jane Doe",
+                "CostCenterIsBlocked": false
+              }
+            ]
+          }
+        },
+        "get_a_costcenter_2_for_sap_self": {
+          "description": "Retrieve a single cost center entity by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string", "description": "Controlling area (max 4 chars)"},
+              "CostCenter": {"type": "string", "description": "Cost center ID (max 10 chars)"},
+              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
+              "select": {"type": "string", "description": "OData $select"},
+              "expand": {"type": "string", "description": "OData $expand"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+          },
+          "mock_response": {
+            "ControllingArea": "1000",
+            "CostCenter": "10001000",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "ValidityStartDate": "/Date(0)/",
+            "CompanyCode": "1000",
+            "CostCenterCategory": "F",
+            "HierarchyNode": "H1000",
+            "CostCtrResponsiblePersonName": "John Smith",
+            "CostCenterIsBlocked": false
+          }
+        },
+        "count_a_costcenter_2_for_sap_self": {
+          "description": "Get the total count of cost centers.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 42
+        },
+        "list_a_costcentertext_2_for_sap_self": {
+          "description": "Retrieve a list of cost center text entities (names/descriptions).",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "OData $select"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
+              "skip": {"type": "integer", "description": "Number to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ControllingArea": "1000",
+                "CostCenter": "10001000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "Language": "EN",
+                "CostCenterName": "Corporate IT",
+                "CostCenterDescription": "Corporate Information Technology Department"
+              },
+              {
+                "ControllingArea": "1000",
+                "CostCenter": "10002000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "Language": "EN",
+                "CostCenterName": "Finance",
+                "CostCenterDescription": "Finance and Accounting Department"
+              }
+            ]
+          }
+        },
+        "get_a_costcentertext_2_for_sap_self": {
+          "description": "Retrieve a single cost center text entity by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string", "description": "Controlling area"},
+              "CostCenter": {"type": "string", "description": "Cost center ID"},
+              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
+              "Language": {"type": "string", "description": "Language key"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {
+            "ControllingArea": "1000",
+            "CostCenter": "10001000",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "Language": "EN",
+            "CostCenterName": "Corporate IT",
+            "CostCenterDescription": "Corporate Information Technology Department"
+          }
+        },
+        "count_a_costcentertext_2_for_sap_self": {
+          "description": "Count cost center text entries.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 42
+        },
+        "list_a_costcenter_2__costcentertext_for_sap_self": {
+          "description": "Retrieve cost center texts via navigation from a cost center.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string", "description": "Controlling area"},
+              "CostCenter": {"type": "string", "description": "Cost center ID"},
+              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
+              "filter": {"type": "string", "description": "OData $filter"},
+              "top": {"type": "integer", "description": "Maximum results (max 100)"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Language": "EN",
+                "CostCenterName": "Corporate IT",
+                "CostCenterDescription": "Corporate Information Technology Department"
+              }
+            ]
+          }
+        },
+        "get_a_costcenter_2__costcentertext_for_sap_self": {
+          "description": "Retrieve a single cost center text via navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string"},
+              "CostCenter": {"type": "string"},
+              "ValidityEndDate": {"type": "string"},
+              "Language": {"type": "string"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {
+            "Language": "EN",
+            "CostCenterName": "Corporate IT",
+            "CostCenterDescription": "Corporate Information Technology Department"
+          }
+        },
+        "count_a_costcenter_2__costcentertext_for_sap_self": {
+          "description": "Count cost center texts via navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string"},
+              "CostCenter": {"type": "string"},
+              "ValidityEndDate": {"type": "string"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+          },
+          "mock_response": 1
+        },
+        "get__costcenter_in_a_costcentertext_2_for_sap_self": {
+          "description": "Navigate from a cost center text to its parent cost center.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string"},
+              "CostCenter": {"type": "string"},
+              "ValidityEndDate": {"type": "string"},
+              "Language": {"type": "string"}
+            },
+            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {
+            "ControllingArea": "1000",
+            "CostCenter": "10001000",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "CompanyCode": "1000",
+            "CostCenterCategory": "F",
+            "CostCtrResponsiblePersonName": "John Smith"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "array",
+                "description": "Array of OData requests to batch",
+                "items": {"type": "object"}
+              }
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {
+            "responses": []
+          }
+        }
+      }
+    },
+    "sap-s4-ce-costcenterhierarchy-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "Exposes SAP S/4HANA Cost Center Hierarchy data as read-only MCP tools via the CE_COSTCENTERHIERARCHY_0001 OData API",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service for the cost center hierarchy service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Filter to reduce metadata"}
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\"?><edmx:Edmx Version=\"1.0\" xmlns:edmx=\"http://schemas.microsoft.com/ado/2007/06/edmx\"><edmx:DataServices><Schema Namespace=\"sap_self\" xmlns=\"http://schemas.microsoft.com/ado/2008/09/edm\"><EntityType Name=\"CostCenterHierarchy_Type\"><Key><PropertyRef Name=\"HierarchyID\"/><PropertyRef Name=\"ValidityEndDate\"/></Key><Property Name=\"HierarchyID\" Type=\"Edm.String\" Nullable=\"false\" MaxLength=\"12\"/><Property Name=\"ValidityEndDate\" Type=\"Edm.DateTime\" Nullable=\"false\"/><Property Name=\"HierarchyName\" Type=\"Edm.String\" MaxLength=\"40\"/><Property Name=\"ControllingArea\" Type=\"Edm.String\" MaxLength=\"4\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "items": {"type": "object"}}
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {"responses": []}
+        },
+        "list_costcenterhierarchy_for_sap_self": {
+          "description": "Retrieve a list of cost center hierarchies.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter"},
+              "select": {"type": "string", "description": "OData $select"},
+              "top": {"type": "integer", "description": "Max results (max 100)"},
+              "skip": {"type": "integer", "description": "Number to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "HierarchyID": "H1000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "HierarchyName": "Standard Hierarchy 1000",
+                "ControllingArea": "1000"
+              },
+              {
+                "HierarchyID": "H2000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "HierarchyName": "Alternative Hierarchy 2000",
+                "ControllingArea": "1000"
+              }
+            ]
+          }
+        },
+        "get_costcenterhierarchy_for_sap_self": {
+          "description": "Retrieve a single cost center hierarchy by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "HierarchyID": {"type": "string", "description": "Hierarchy ID"},
+              "ValidityEndDate": {"type": "string", "description": "Validity end date"}
+            },
+            "required": ["HierarchyID", "ValidityEndDate"]
+          },
+          "mock_response": {
+            "HierarchyID": "H1000",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "HierarchyName": "Standard Hierarchy 1000",
+            "ControllingArea": "1000"
+          }
+        },
+        "count_costcenterhierarchy_for_sap_self": {
+          "description": "Count cost center hierarchies.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_costcenterhierarchynode_for_sap_self": {
+          "description": "Retrieve a list of cost center hierarchy nodes.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string"},
+              "select": {"type": "string"},
+              "top": {"type": "integer"},
+              "skip": {"type": "integer"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "HierarchyID": "H1000",
+                "NodeID": "N001",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ParentNodeID": "",
+                "NodeName": "Root Node",
+                "CostCenter": ""
+              },
+              {
+                "HierarchyID": "H1000",
+                "NodeID": "N002",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ParentNodeID": "N001",
+                "NodeName": "IT Department",
+                "CostCenter": "10001000"
+              }
+            ]
+          }
+        },
+        "get_costcenterhierarchynode_for_sap_self": {
+          "description": "Retrieve a single cost center hierarchy node.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "HierarchyID": {"type": "string"},
+              "NodeID": {"type": "string"},
+              "ValidityEndDate": {"type": "string"}
+            },
+            "required": ["HierarchyID", "NodeID", "ValidityEndDate"]
+          },
+          "mock_response": {
+            "HierarchyID": "H1000",
+            "NodeID": "N002",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "ParentNodeID": "N001",
+            "NodeName": "IT Department",
+            "CostCenter": "10001000"
+          }
+        },
+        "count_costcenterhierarchynode_for_sap_self": {
+          "description": "Count hierarchy nodes.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 15
+        },
+        "list_costcenterhierarchynodetext_for_sap_self": {
+          "description": "Retrieve hierarchy node texts.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string"},
+              "top": {"type": "integer"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "HierarchyID": "H1000",
+                "NodeID": "N002",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "Language": "EN",
+                "NodeName": "IT Department"
+              }
+            ]
+          }
+        },
+        "get_costcenterhierarchynodetext_for_sap_self": {
+          "description": "Get a single hierarchy node text.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "HierarchyID": {"type": "string"},
+              "NodeID": {"type": "string"},
+              "ValidityEndDate": {"type": "string"},
+              "Language": {"type": "string"}
+            },
+            "required": ["HierarchyID", "NodeID", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {
+            "HierarchyID": "H1000",
+            "NodeID": "N002",
+            "Language": "EN",
+            "NodeName": "IT Department"
+          }
+        },
+        "count_costcenterhierarchynodetext_for_sap_self": {
+          "description": "Count hierarchy node texts.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 15
+        },
+        "list_costcenterhierarchytext_for_sap_self": {
+          "description": "Retrieve hierarchy texts.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"filter": {"type": "string"}, "top": {"type": "integer"}},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {"HierarchyID": "H1000", "ValidityEndDate": "/Date(9999999999000)/", "Language": "EN", "HierarchyName": "Standard Hierarchy 1000"}
+            ]
+          }
+        },
+        "get_costcenterhierarchytext_for_sap_self": {
+          "description": "Get a single hierarchy text.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "Language": {"type": "string"}},
+            "required": ["HierarchyID", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {"HierarchyID": "H1000", "Language": "EN", "HierarchyName": "Standard Hierarchy 1000"}
+        },
+        "count_costcenterhierarchytext_for_sap_self": {
+          "description": "Count hierarchy texts.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 2
+        },
+        "list_costcenterhierarchy__costctrhierarchynode_for_sap_self": {
+          "description": "Retrieve hierarchy nodes via navigation from a hierarchy.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "filter": {"type": "string"}, "top": {"type": "integer"}},
+            "required": ["HierarchyID", "ValidityEndDate"]
+          },
+          "mock_response": {
+            "results": [
+              {"NodeID": "N001", "NodeName": "Root Node", "CostCenter": ""},
+              {"NodeID": "N002", "NodeName": "IT Department", "CostCenter": "10001000"}
+            ]
+          }
+        },
+        "get_costcenterhierarchy__costctrhierarchynode_for_sap_self": {
+          "description": "Get a single hierarchy node via navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "NodeID": {"type": "string"}},
+            "required": ["HierarchyID", "ValidityEndDate", "NodeID"]
+          },
+          "mock_response": {"NodeID": "N002", "NodeName": "IT Department", "CostCenter": "10001000"}
+        },
+        "count_costcenterhierarchy__costctrhierarchynode_for_sap_self": {
+          "description": "Count hierarchy nodes via navigation.",
+          "input_schema": {"type": "object", "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}}, "required": ["HierarchyID", "ValidityEndDate"]},
+          "mock_response": 15
+        },
+        "get__costctrhierarchy_in_costcenterhierarchynode_for_sap_self": {
+          "description": "Navigate from a hierarchy node back to its parent hierarchy.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"HierarchyID": {"type": "string"}, "NodeID": {"type": "string"}, "ValidityEndDate": {"type": "string"}},
+            "required": ["HierarchyID", "NodeID", "ValidityEndDate"]
+          },
+          "mock_response": {"HierarchyID": "H1000", "HierarchyName": "Standard Hierarchy 1000", "ControllingArea": "1000"}
+        },
+        "get__costctrhierarchy_in_costcenterhierarchytext_for_sap_self": {
+          "description": "Navigate from a hierarchy text to its parent hierarchy.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "Language": {"type": "string"}},
+            "required": ["HierarchyID", "ValidityEndDate", "Language"]
+          },
+          "mock_response": {"HierarchyID": "H1000", "HierarchyName": "Standard Hierarchy 1000", "ControllingArea": "1000"}
+        }
+      }
+    },
+    "sap-s4-controllingarea-srv": {
+      "mcp_server_name": "sap.mcp/api_controllingarea_srv",
+      "description": "Exposes SAP S/4HANA Controlling Area data as read-only MCP tools via the API_CONTROLLINGAREA_SRV OData API",
+      "tools": {
+        "get_metadata_api_controllingarea_srv": {
+          "description": "Get metadata of the controlling area OData service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"filter": {"type": "string", "description": "Filter to reduce metadata"}},
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\"?><edmx:Edmx Version=\"1.0\" xmlns:edmx=\"http://schemas.microsoft.com/ado/2007/06/edmx\"><edmx:DataServices><Schema Namespace=\"API_CONTROLLINGAREA_SRV\"><EntityType Name=\"A_ControllingAreaType\"><Key><PropertyRef Name=\"ControllingArea\"/></Key><Property Name=\"ControllingArea\" Type=\"Edm.String\" Nullable=\"false\" MaxLength=\"4\"/><Property Name=\"ControllingAreaName\" Type=\"Edm.String\" MaxLength=\"25\"/><Property Name=\"CostOfSalesProfitabilityVariant\" Type=\"Edm.String\"/><Property Name=\"ControllingAreaCurrency\" Type=\"Edm.String\" MaxLength=\"5\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "list_a_controllingarea_for_api_controllingarea_srv": {
+          "description": "Retrieve a list of controlling areas.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter"},
+              "select": {"type": "string", "description": "OData $select"},
+              "top": {"type": "integer", "description": "Max results (max 100)"},
+              "skip": {"type": "integer", "description": "Number to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ControllingArea": "1000",
+                "ControllingAreaName": "CO Europe",
+                "ControllingAreaCurrency": "EUR"
+              },
+              {
+                "ControllingArea": "2000",
+                "ControllingAreaName": "CO Americas",
+                "ControllingAreaCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "get_a_controllingarea_for_api_controllingarea_srv": {
+          "description": "Retrieve a single controlling area by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": {"type": "string", "description": "Controlling area key (max 4 chars)"},
+              "select": {"type": "string"},
+              "expand": {"type": "string"}
+            },
+            "required": ["ControllingArea"]
+          },
+          "mock_response": {
+            "ControllingArea": "1000",
+            "ControllingAreaName": "CO Europe",
+            "ControllingAreaCurrency": "EUR"
+          }
+        },
+        "count_a_controllingarea_for_api_controllingarea_srv": {
+          "description": "Count controlling areas.",
+          "input_schema": {
+            "type": "object",
+            "properties": {"filter": {"type": "string"}},
+            "required": []
+          },
+          "mock_response": 2
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "cost-center-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 3,
+    "total_tools": 31,
+    "generated_from": [
+      "assets/sap-s4-ce-costcenter-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-ce-costcenterhierarchy-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-controllingarea-srv-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-10-21"
+  }
+}

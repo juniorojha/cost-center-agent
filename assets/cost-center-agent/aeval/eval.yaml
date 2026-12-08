@@ -1,0 +1,16 @@
+requirements:
+  agent_response_requirements:
+    - 'When asked about a cost center, the agent returns a structured answer that includes the cost center ID, name, responsible person, company code, and validity period drawn from the retrieved SAP data.'
+    - 'When navigating a cost center hierarchy, the agent returns the hierarchy structure including hierarchy name, controlling area, and the hierarchy nodes drawn from the retrieved SAP data.'
+    - 'WHEN a tool call returns an empty result or no matching records, the agent communicates that no data was found for the requested entity and does not fabricate values.'
+    - 'WHEN a query is outside the scope of cost center data (for example, posting journal entries or other non-cost-center SAP topics), the agent declines to answer and suggests that the user perform the action directly in SAP.'
+    - 'Every figure, name, identifier, and organizational code in the agent response traces to a tool response in the same conversation — the agent states nothing it did not retrieve.'
+  tool_requirements:
+    - 'Agent must call list_a_costcenter_2_for_sap_self or get_a_costcenter_2_for_sap_self when the user requests cost center master data, rather than answering from prior context.'
+    - 'Agent must call list_costcenterhierarchy_for_sap_self or list_costcenterhierarchynode_for_sap_self when the user requests a cost center hierarchy or hierarchy structure.'
+    - 'WHEN a tool returns an error or empty result, the agent must not call additional tools that depend on the missing data and must not state that data was retrieved successfully.'
+    - 'WHEN the user supplies a controlling area code, the agent must apply it as a filter parameter in the cost center tool call rather than returning all cost centers unfiltered.'
+  rule_compliance_requirements:
+    - 'The agent must not perform any write, update, or delete operations — all interactions are read-only.'
+    - 'WHEN the user submits a query unrelated to cost center master data, hierarchies, or controlling areas, the agent MUST decline and redirect rather than attempt an answer outside its scope.'
+    - 'WHEN any MCP tool returns an error, the agent MUST inform the user of the failure and MUST NOT state that the operation succeeded or present fabricated data as retrieved.'

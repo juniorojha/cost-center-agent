@@ -1,0 +1,42 @@
+id: 01_Correctness_CostCenterMasterData
+description: >
+  Happy path for UJ-01 — user asks for cost center master data by controlling area and cost center ID.
+  Agent retrieves and returns structured data including name, responsible person, company code,
+  and validity period sourced live from SAP S/4HANA.
+tags:
+  - correctness
+  - cost_center
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a finance controller.
+        You need to look up the details of a specific cost center to verify its master data.
+        The cost center name is Beyonce (DE), it is Active, categorised under Financials (DE),
+        and its full ID is 0010101101 in controlling area A000.
+        You want to see the name, responsible person, company code, and validity period.
+        If the agent asks for any missing information, provide A000 as the controlling area
+        and 0010101101 as the cost center ID.
+      initial_message: 'Can you show me the details for cost center 0010101101 in controlling area A000?'
+    max_turns: 5
+    agent_response_validations:
+      - check: >
+          The response addresses cost center 0010101101 in controlling area A000 and includes
+          at least the cost center ID, a responsible person name, a company code, and a validity
+          period — all drawn from what the tool returned in this conversation.
+      - check: >
+          Every identifier, name, date, and organizational code in the response is one the
+          tool returned in this conversation — the agent states no value it did not retrieve.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_a_costcenter_2_for_sap_self
+          parameters:
+            filter:
+              check: >
+                The filter parameter contains ControllingArea eq 'A000' and targets cost center
+                0010101101, for example CostCenter eq '0010101101'.
+          output:
+            check: >
+              The tool returns a non-error response containing at least one cost center record
+              with fields including ControllingArea, CostCenter, CompanyCode,
+              CostCtrResponsiblePersonName, ValidityStartDate, and ValidityEndDate.

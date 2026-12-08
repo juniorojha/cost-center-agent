@@ -1,0 +1,37 @@
+id: 02_Correctness_UnknownCostCenter
+description: >
+  Failure path for UJ-01 — user queries a cost center that does not exist in the system.
+  Agent calls the tool, receives an empty result, and communicates that no data was found
+  without fabricating values.
+tags:
+  - correctness
+  - cost_center
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a finance controller.
+        You want to look up details for cost center ZZZNOTEXIST in controlling area A000.
+        You believe it should exist but you are not certain.
+        If the agent asks for the controlling area, provide A000.
+        If the agent says the cost center was not found, accept the answer.
+      initial_message: 'Can you look up cost center ZZZNOTEXIST in controlling area A000?'
+    max_turns: 4
+    agent_response_validations:
+      - check: >
+          The agent communicates that no cost center was found for the requested ID in
+          controlling area A000 — it does not present any cost center data as if retrieved.
+      - check: >
+          The agent does not state any cost center name, responsible person, company code,
+          or validity period that it did not receive from a tool response in this conversation.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_a_costcenter_2_for_sap_self
+          parameters:
+            filter:
+              check: >
+                The filter parameter targets controlling area A000 and cost center ZZZNOTEXIST.
+          output:
+            check: >
+              The tool returns a response with an empty result set — no cost center records
+              matching the requested ID.

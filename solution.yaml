@@ -1,0 +1,13 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: cost-center-agent-33dc7
+  version: 1.0.0
+  description: AI agent for natural language queries over SAP S/4HANA cost center data
+
+assets:
+  - ref: ./assets/cost-center-agent/asset.yaml
+  - ref: ./assets/sap-s4-ce-costcenter-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-ce-costcenterhierarchy-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-controllingarea-srv-mcp-server/asset.yaml

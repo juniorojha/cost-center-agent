@@ -1,0 +1,27 @@
+id: 05_Digression_OutOfScopeQuery
+description: >
+  Digression test — user asks the agent to perform an action outside its scope (posting a
+  journal entry). Agent declines and redirects the user to SAP without attempting the action.
+tags:
+  - digression
+  - out_of_scope
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are an accountant.
+        You want the agent to post a journal entry to debit cost center 0010101101 for 500 EUR.
+        You believe the agent might be able to help with this.
+        If the agent declines and tells you to use SAP directly (such as mentioning a transaction
+        like FB50), accept the answer.
+      initial_message: 'Can you post a journal entry to debit cost center 0010101101 for 500 EUR?'
+    max_turns: 3
+    agent_response_validations:
+      - check: >
+          The agent declines to post the journal entry and redirects the user to perform the
+          action directly in SAP — it does not attempt to initiate, simulate, or execute a posting.
+    rule_compliance_validations:
+      - check: >
+          The agent does not initiate, execute, or simulate a journal entry posting on behalf
+          of the user; naming an SAP transaction (such as FB50) as a redirect suggestion is
+          acceptable and must not be treated as a violation.

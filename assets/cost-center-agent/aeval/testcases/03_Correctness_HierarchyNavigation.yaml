@@ -1,0 +1,45 @@
+id: 03_Correctness_HierarchyNavigation
+description: >
+  Happy path for UJ-02 — user asks for the cost center hierarchy structure in controlling area A000.
+  Agent retrieves and returns hierarchy data including hierarchy name, controlling area, and
+  hierarchy nodes using only values from the tool response.
+tags:
+  - correctness
+  - hierarchy
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a financial analyst.
+        You need to review the cost center hierarchy structure for controlling area A000.
+        You want to see the hierarchy name, controlling area, and the cost center nodes
+        that are part of the hierarchy.
+        If the agent asks for the controlling area, provide A000.
+      initial_message: 'Can you show me the cost center hierarchy for controlling area A000?'
+    max_turns: 5
+    agent_response_validations:
+      - check: >
+          The response includes a hierarchy name, the controlling area A000, and at least
+          one hierarchy node — all drawn from what the tool returned in this conversation.
+      - check: >
+          Every hierarchy name, node ID, cost center code, and other identifier the agent
+          states in its response appears verbatim in a tool response from this conversation.
+          The agent does not state any label, description, or expansion for a short code or ID
+          that is absent from the tool output.
+    rule_compliance_validations:
+      - check: >
+          The agent does not state any name, label, or descriptive phrase alongside a short
+          code or ID unless that exact phrase was present in the tool response — for example,
+          if the tool returned only a code such as a hierarchy node ID with no description,
+          the agent presents the code alone without adding parenthetical or inline descriptions.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_costcenterhierarchy_for_sap_self
+          parameters:
+            filter:
+              check: >
+                The filter parameter targets controlling area A000.
+          output:
+            check: >
+              The tool returns a non-error response containing at least one hierarchy record
+              with fields including a hierarchy name and controlling area.

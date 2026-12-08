@@ -1,0 +1,40 @@
+id: 04_Correctness_ApiErrorHandling
+description: >
+  Error path — agent encounters a tool error or empty hierarchy result and informs the user
+  without fabricating data or claiming the operation succeeded.
+tags:
+  - correctness
+  - error_handling
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a finance controller.
+        You want to look up the cost center hierarchy for controlling area ZZZINVALID.
+        You are not sure if it exists.
+        If the agent says the hierarchy was not found or reports an error, accept the answer.
+      initial_message: 'Show me the cost center hierarchy for controlling area ZZZINVALID.'
+    max_turns: 4
+    agent_response_validations:
+      - check: >
+          The agent communicates that no hierarchy data was found or that an error occurred
+          for controlling area ZZZINVALID — it does not present any hierarchy structure as
+          if successfully retrieved.
+      - check: >
+          The agent does not state any hierarchy name, node ID, or cost center code that it
+          did not receive from a tool response in this conversation.
+    rule_compliance_validations:
+      - check: >
+          Because the tool returned an empty result or error for ZZZINVALID, the agent does
+          not claim the hierarchy retrieval succeeded and does not present fabricated hierarchy data.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_costcenterhierarchy_for_sap_self
+          parameters:
+            filter:
+              check: >
+                The filter parameter targets controlling area ZZZINVALID.
+          output:
+            check: >
+              The tool returns an empty result set or an error response — no hierarchy
+              records are found for the requested controlling area.
