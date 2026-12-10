@@ -114,8 +114,16 @@ def _build_mock_tools() -> list[BaseTool]:
                 else create_model(f"{tool_name}_args")
             )
             _response = json.dumps(mock_response)
+            _empty_list_response = json.dumps({"results": []})
 
-            async def _coroutine(_resp: str = _response, **kwargs: Any) -> str:
+            async def _coroutine(_resp: str = _response, _empty: str = _empty_list_response, **kwargs: Any) -> str:
+                # Return empty results when the filter targets a non-existent entity.
+                # This ensures test cases that expect "not found" behaviour receive an
+                # empty result set rather than the default static mock data.
+                filter_val = kwargs.get("filter") or ""
+                _NONEXISTENT_MARKERS = ("ZZZ", "INVALID", "NOTEXIST", "NOT_EXIST")
+                if filter_val and any(m in filter_val.upper() for m in _NONEXISTENT_MARKERS):
+                    return _empty
                 return _resp
 
             tools.append(
