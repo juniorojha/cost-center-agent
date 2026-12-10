@@ -23,38 +23,48 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter expression"},
-              "select": {"type": "string", "description": "OData $select to choose specific fields"},
-              "orderby": {"type": "string", "description": "OData $orderby for sorting"},
-              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
-              "skip": {"type": "integer", "description": "Number of results to skip"},
-              "expand": {"type": "string", "description": "OData $expand for navigation properties"},
-              "count": {"type": "boolean", "description": "Include total count"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select to choose specific fields"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "OData $orderby for sorting"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Number of results to skip"
+              },
+              "expand": {
+                "type": "string",
+                "description": "OData $expand for navigation properties"
+              },
+              "count": {
+                "type": "boolean",
+                "description": "Include total count"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "ControllingArea": "1000",
-                "CostCenter": "10001000",
+                "ControllingArea": "A000",
+                "CostCenter": "0010101101",
                 "ValidityEndDate": "/Date(9999999999000)/",
                 "ValidityStartDate": "/Date(0)/",
-                "CompanyCode": "1000",
+                "CompanyCode": "0010",
                 "CostCenterCategory": "F",
-                "HierarchyNode": "H1000",
-                "CostCtrResponsiblePersonName": "John Smith",
-                "CostCenterIsBlocked": false
-              },
-              {
-                "ControllingArea": "1000",
-                "CostCenter": "10002000",
-                "ValidityEndDate": "/Date(9999999999000)/",
-                "ValidityStartDate": "/Date(0)/",
-                "CompanyCode": "1000",
-                "CostCenterCategory": "A",
-                "HierarchyNode": "H1000",
-                "CostCtrResponsiblePersonName": "Jane Doe",
+                "HierarchyNode": "HA000",
+                "CostCtrResponsiblePersonName": "Maria Weber",
                 "CostCenterIsBlocked": false
               }
             ]
@@ -65,23 +75,42 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string", "description": "Controlling area (max 4 chars)"},
-              "CostCenter": {"type": "string", "description": "Cost center ID (max 10 chars)"},
-              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
-              "select": {"type": "string", "description": "OData $select"},
-              "expand": {"type": "string", "description": "OData $expand"}
+              "ControllingArea": {
+                "type": "string",
+                "description": "Controlling area (max 4 chars)"
+              },
+              "CostCenter": {
+                "type": "string",
+                "description": "Cost center ID (max 10 chars)"
+              },
+              "ValidityEndDate": {
+                "type": "string",
+                "description": "Validity end date"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select"
+              },
+              "expand": {
+                "type": "string",
+                "description": "OData $expand"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": {
-            "ControllingArea": "1000",
-            "CostCenter": "10001000",
+            "ControllingArea": "A000",
+            "CostCenter": "0010101101",
             "ValidityEndDate": "/Date(9999999999000)/",
             "ValidityStartDate": "/Date(0)/",
-            "CompanyCode": "1000",
+            "CompanyCode": "0010",
             "CostCenterCategory": "F",
-            "HierarchyNode": "H1000",
-            "CostCtrResponsiblePersonName": "John Smith",
+            "HierarchyNode": "HA000",
+            "CostCtrResponsiblePersonName": "Maria Weber",
             "CostCenterIsBlocked": false
           }
         },
@@ -90,7 +119,10 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter expression"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              }
             },
             "required": []
           },
@@ -101,30 +133,34 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter expression"},
-              "select": {"type": "string", "description": "OData $select"},
-              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
-              "skip": {"type": "integer", "description": "Number to skip"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Number to skip"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "ControllingArea": "1000",
-                "CostCenter": "10001000",
+                "ControllingArea": "A000",
+                "CostCenter": "0010101101",
                 "ValidityEndDate": "/Date(9999999999000)/",
                 "Language": "EN",
-                "CostCenterName": "Corporate IT",
-                "CostCenterDescription": "Corporate Information Technology Department"
-              },
-              {
-                "ControllingArea": "1000",
-                "CostCenter": "10002000",
-                "ValidityEndDate": "/Date(9999999999000)/",
-                "Language": "EN",
-                "CostCenterName": "Finance",
-                "CostCenterDescription": "Finance and Accounting Department"
+                "CostCenterName": "Beyonce (DE)",
+                "CostCenterDescription": "Financials Department A000"
               }
             ]
           }
@@ -134,20 +170,37 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string", "description": "Controlling area"},
-              "CostCenter": {"type": "string", "description": "Cost center ID"},
-              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
-              "Language": {"type": "string", "description": "Language key"}
+              "ControllingArea": {
+                "type": "string",
+                "description": "Controlling area"
+              },
+              "CostCenter": {
+                "type": "string",
+                "description": "Cost center ID"
+              },
+              "ValidityEndDate": {
+                "type": "string",
+                "description": "Validity end date"
+              },
+              "Language": {
+                "type": "string",
+                "description": "Language key"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
           "mock_response": {
-            "ControllingArea": "1000",
-            "CostCenter": "10001000",
+            "ControllingArea": "A000",
+            "CostCenter": "0010101101",
             "ValidityEndDate": "/Date(9999999999000)/",
             "Language": "EN",
-            "CostCenterName": "Corporate IT",
-            "CostCenterDescription": "Corporate Information Technology Department"
+            "CostCenterName": "Beyonce (DE)",
+            "CostCenterDescription": "Financials Department A000"
           }
         },
         "count_a_costcentertext_2_for_sap_self": {
@@ -155,7 +208,10 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter expression"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              }
             },
             "required": []
           },
@@ -166,20 +222,39 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string", "description": "Controlling area"},
-              "CostCenter": {"type": "string", "description": "Cost center ID"},
-              "ValidityEndDate": {"type": "string", "description": "Validity end date"},
-              "filter": {"type": "string", "description": "OData $filter"},
-              "top": {"type": "integer", "description": "Maximum results (max 100)"}
+              "ControllingArea": {
+                "type": "string",
+                "description": "Controlling area"
+              },
+              "CostCenter": {
+                "type": "string",
+                "description": "Cost center ID"
+              },
+              "ValidityEndDate": {
+                "type": "string",
+                "description": "Validity end date"
+              },
+              "filter": {
+                "type": "string",
+                "description": "OData $filter"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum results (max 100)"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": {
             "results": [
               {
                 "Language": "EN",
-                "CostCenterName": "Corporate IT",
-                "CostCenterDescription": "Corporate Information Technology Department"
+                "CostCenterName": "Beyonce (DE)",
+                "CostCenterDescription": "Financials Department A000"
               }
             ]
           }
@@ -189,17 +264,30 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string"},
-              "CostCenter": {"type": "string"},
-              "ValidityEndDate": {"type": "string"},
-              "Language": {"type": "string"}
+              "ControllingArea": {
+                "type": "string"
+              },
+              "CostCenter": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "Language": {
+                "type": "string"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
           "mock_response": {
             "Language": "EN",
-            "CostCenterName": "Corporate IT",
-            "CostCenterDescription": "Corporate Information Technology Department"
+            "CostCenterName": "Beyonce (DE)",
+            "CostCenterDescription": "Financials Department A000"
           }
         },
         "count_a_costcenter_2__costcentertext_for_sap_self": {
@@ -207,11 +295,21 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string"},
-              "CostCenter": {"type": "string"},
-              "ValidityEndDate": {"type": "string"}
+              "ControllingArea": {
+                "type": "string"
+              },
+              "CostCenter": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": 1
         },
@@ -220,20 +318,33 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string"},
-              "CostCenter": {"type": "string"},
-              "ValidityEndDate": {"type": "string"},
-              "Language": {"type": "string"}
+              "ControllingArea": {
+                "type": "string"
+              },
+              "CostCenter": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "Language": {
+                "type": "string"
+              }
             },
-            "required": ["ControllingArea", "CostCenter", "ValidityEndDate", "Language"]
+            "required": [
+              "ControllingArea",
+              "CostCenter",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
           "mock_response": {
-            "ControllingArea": "1000",
-            "CostCenter": "10001000",
+            "ControllingArea": "A000",
+            "CostCenter": "0010101101",
             "ValidityEndDate": "/Date(9999999999000)/",
-            "CompanyCode": "1000",
+            "CompanyCode": "0010",
             "CostCenterCategory": "F",
-            "CostCtrResponsiblePersonName": "John Smith"
+            "CostCtrResponsiblePersonName": "Maria Weber"
           }
         },
         "batch_for_sap_self": {
@@ -244,10 +355,14 @@
               "requests": {
                 "type": "array",
                 "description": "Array of OData requests to batch",
-                "items": {"type": "object"}
+                "items": {
+                  "type": "object"
+                }
               }
             },
-            "required": ["requests"]
+            "required": [
+              "requests"
+            ]
           },
           "mock_response": {
             "responses": []
@@ -264,7 +379,10 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "Filter to reduce metadata"}
+              "filter": {
+                "type": "string",
+                "description": "Filter to reduce metadata"
+              }
             },
             "required": []
           },
@@ -275,37 +393,52 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "requests": {"type": "array", "items": {"type": "object"}}
+              "requests": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
             },
-            "required": ["requests"]
+            "required": [
+              "requests"
+            ]
           },
-          "mock_response": {"responses": []}
+          "mock_response": {
+            "responses": []
+          }
         },
         "list_costcenterhierarchy_for_sap_self": {
           "description": "Retrieve a list of cost center hierarchies.",
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter"},
-              "select": {"type": "string", "description": "OData $select"},
-              "top": {"type": "integer", "description": "Max results (max 100)"},
-              "skip": {"type": "integer", "description": "Number to skip"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Max results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Number to skip"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "HierarchyID": "H1000",
+                "HierarchyID": "HA000",
                 "ValidityEndDate": "/Date(9999999999000)/",
-                "HierarchyName": "Standard Hierarchy 1000",
-                "ControllingArea": "1000"
-              },
-              {
-                "HierarchyID": "H2000",
-                "ValidityEndDate": "/Date(9999999999000)/",
-                "HierarchyName": "Alternative Hierarchy 2000",
-                "ControllingArea": "1000"
+                "HierarchyName": "Standard Hierarchy A000",
+                "ControllingArea": "A000"
               }
             ]
           }
@@ -315,16 +448,25 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "HierarchyID": {"type": "string", "description": "Hierarchy ID"},
-              "ValidityEndDate": {"type": "string", "description": "Validity end date"}
+              "HierarchyID": {
+                "type": "string",
+                "description": "Hierarchy ID"
+              },
+              "ValidityEndDate": {
+                "type": "string",
+                "description": "Validity end date"
+              }
             },
-            "required": ["HierarchyID", "ValidityEndDate"]
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": {
-            "HierarchyID": "H1000",
+            "HierarchyID": "HA000",
             "ValidityEndDate": "/Date(9999999999000)/",
-            "HierarchyName": "Standard Hierarchy 1000",
-            "ControllingArea": "1000"
+            "HierarchyName": "Standard Hierarchy A000",
+            "ControllingArea": "A000"
           }
         },
         "count_costcenterhierarchy_for_sap_self": {
@@ -332,7 +474,10 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter"
+              }
             },
             "required": []
           },
@@ -343,30 +488,38 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string"},
-              "select": {"type": "string"},
-              "top": {"type": "integer"},
-              "skip": {"type": "integer"}
+              "filter": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              },
+              "skip": {
+                "type": "integer"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "HierarchyID": "H1000",
-                "NodeID": "N001",
+                "HierarchyID": "HA000",
+                "NodeID": "NA001",
                 "ValidityEndDate": "/Date(9999999999000)/",
                 "ParentNodeID": "",
-                "NodeName": "Root Node",
+                "NodeName": "Root A000",
                 "CostCenter": ""
               },
               {
-                "HierarchyID": "H1000",
-                "NodeID": "N002",
+                "HierarchyID": "HA000",
+                "NodeID": "NA002",
                 "ValidityEndDate": "/Date(9999999999000)/",
-                "ParentNodeID": "N001",
-                "NodeName": "IT Department",
-                "CostCenter": "10001000"
+                "ParentNodeID": "NA001",
+                "NodeName": "Financials A000",
+                "CostCenter": "0010101101"
               }
             ]
           }
@@ -376,24 +529,42 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "HierarchyID": {"type": "string"},
-              "NodeID": {"type": "string"},
-              "ValidityEndDate": {"type": "string"}
+              "HierarchyID": {
+                "type": "string"
+              },
+              "NodeID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              }
             },
-            "required": ["HierarchyID", "NodeID", "ValidityEndDate"]
+            "required": [
+              "HierarchyID",
+              "NodeID",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": {
-            "HierarchyID": "H1000",
-            "NodeID": "N002",
+            "HierarchyID": "HA000",
+            "NodeID": "NA002",
             "ValidityEndDate": "/Date(9999999999000)/",
-            "ParentNodeID": "N001",
-            "NodeName": "IT Department",
-            "CostCenter": "10001000"
+            "ParentNodeID": "NA001",
+            "NodeName": "Financials A000",
+            "CostCenter": "0010101101"
           }
         },
         "count_costcenterhierarchynode_for_sap_self": {
           "description": "Count hierarchy nodes.",
-          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
           "mock_response": 15
         },
         "list_costcenterhierarchynodetext_for_sap_self": {
@@ -401,19 +572,23 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string"},
-              "top": {"type": "integer"}
+              "filter": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "HierarchyID": "H1000",
-                "NodeID": "N002",
+                "HierarchyID": "HA000",
+                "NodeID": "NA002",
                 "ValidityEndDate": "/Date(9999999999000)/",
                 "Language": "EN",
-                "NodeName": "IT Department"
+                "NodeName": "Financials A000"
               }
             ]
           }
@@ -423,35 +598,68 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "HierarchyID": {"type": "string"},
-              "NodeID": {"type": "string"},
-              "ValidityEndDate": {"type": "string"},
-              "Language": {"type": "string"}
+              "HierarchyID": {
+                "type": "string"
+              },
+              "NodeID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "Language": {
+                "type": "string"
+              }
             },
-            "required": ["HierarchyID", "NodeID", "ValidityEndDate", "Language"]
+            "required": [
+              "HierarchyID",
+              "NodeID",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
           "mock_response": {
-            "HierarchyID": "H1000",
-            "NodeID": "N002",
+            "HierarchyID": "HA000",
+            "NodeID": "NA002",
             "Language": "EN",
-            "NodeName": "IT Department"
+            "NodeName": "Financials A000"
           }
         },
         "count_costcenterhierarchynodetext_for_sap_self": {
           "description": "Count hierarchy node texts.",
-          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
           "mock_response": 15
         },
         "list_costcenterhierarchytext_for_sap_self": {
           "description": "Retrieve hierarchy texts.",
           "input_schema": {
             "type": "object",
-            "properties": {"filter": {"type": "string"}, "top": {"type": "integer"}},
+            "properties": {
+              "filter": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              }
+            },
             "required": []
           },
           "mock_response": {
             "results": [
-              {"HierarchyID": "H1000", "ValidityEndDate": "/Date(9999999999000)/", "Language": "EN", "HierarchyName": "Standard Hierarchy 1000"}
+              {
+                "HierarchyID": "HA000",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "Language": "EN",
+                "HierarchyName": "Standard Hierarchy A000"
+              }
             ]
           }
         },
@@ -459,27 +667,77 @@
           "description": "Get a single hierarchy text.",
           "input_schema": {
             "type": "object",
-            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "Language": {"type": "string"}},
-            "required": ["HierarchyID", "ValidityEndDate", "Language"]
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "Language": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
-          "mock_response": {"HierarchyID": "H1000", "Language": "EN", "HierarchyName": "Standard Hierarchy 1000"}
+          "mock_response": {
+            "HierarchyID": "HA000",
+            "Language": "EN",
+            "HierarchyName": "Standard Hierarchy A000"
+          }
         },
         "count_costcenterhierarchytext_for_sap_self": {
           "description": "Count hierarchy texts.",
-          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
           "mock_response": 2
         },
         "list_costcenterhierarchy__costctrhierarchynode_for_sap_self": {
           "description": "Retrieve hierarchy nodes via navigation from a hierarchy.",
           "input_schema": {
             "type": "object",
-            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "filter": {"type": "string"}, "top": {"type": "integer"}},
-            "required": ["HierarchyID", "ValidityEndDate"]
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "filter": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate"
+            ]
           },
           "mock_response": {
             "results": [
-              {"NodeID": "N001", "NodeName": "Root Node", "CostCenter": ""},
-              {"NodeID": "N002", "NodeName": "IT Department", "CostCenter": "10001000"}
+              {
+                "NodeID": "NA001",
+                "NodeName": "Root A000",
+                "CostCenter": ""
+              },
+              {
+                "NodeID": "NA002",
+                "NodeName": "Financials A000",
+                "CostCenter": "0010101101"
+              }
             ]
           }
         },
@@ -487,33 +745,101 @@
           "description": "Get a single hierarchy node via navigation.",
           "input_schema": {
             "type": "object",
-            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "NodeID": {"type": "string"}},
-            "required": ["HierarchyID", "ValidityEndDate", "NodeID"]
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "NodeID": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate",
+              "NodeID"
+            ]
           },
-          "mock_response": {"NodeID": "N002", "NodeName": "IT Department", "CostCenter": "10001000"}
+          "mock_response": {
+            "NodeID": "NA002",
+            "NodeName": "Financials A000",
+            "CostCenter": "0010101101"
+          }
         },
         "count_costcenterhierarchy__costctrhierarchynode_for_sap_self": {
           "description": "Count hierarchy nodes via navigation.",
-          "input_schema": {"type": "object", "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}}, "required": ["HierarchyID", "ValidityEndDate"]},
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate"
+            ]
+          },
           "mock_response": 15
         },
         "get__costctrhierarchy_in_costcenterhierarchynode_for_sap_self": {
           "description": "Navigate from a hierarchy node back to its parent hierarchy.",
           "input_schema": {
             "type": "object",
-            "properties": {"HierarchyID": {"type": "string"}, "NodeID": {"type": "string"}, "ValidityEndDate": {"type": "string"}},
-            "required": ["HierarchyID", "NodeID", "ValidityEndDate"]
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "NodeID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "NodeID",
+              "ValidityEndDate"
+            ]
           },
-          "mock_response": {"HierarchyID": "H1000", "HierarchyName": "Standard Hierarchy 1000", "ControllingArea": "1000"}
+          "mock_response": {
+            "HierarchyID": "HA000",
+            "HierarchyName": "Standard Hierarchy A000",
+            "ControllingArea": "A000"
+          }
         },
         "get__costctrhierarchy_in_costcenterhierarchytext_for_sap_self": {
           "description": "Navigate from a hierarchy text to its parent hierarchy.",
           "input_schema": {
             "type": "object",
-            "properties": {"HierarchyID": {"type": "string"}, "ValidityEndDate": {"type": "string"}, "Language": {"type": "string"}},
-            "required": ["HierarchyID", "ValidityEndDate", "Language"]
+            "properties": {
+              "HierarchyID": {
+                "type": "string"
+              },
+              "ValidityEndDate": {
+                "type": "string"
+              },
+              "Language": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "HierarchyID",
+              "ValidityEndDate",
+              "Language"
+            ]
           },
-          "mock_response": {"HierarchyID": "H1000", "HierarchyName": "Standard Hierarchy 1000", "ControllingArea": "1000"}
+          "mock_response": {
+            "HierarchyID": "HA000",
+            "HierarchyName": "Standard Hierarchy A000",
+            "ControllingArea": "A000"
+          }
         }
       }
     },
@@ -525,7 +851,12 @@
           "description": "Get metadata of the controlling area OData service.",
           "input_schema": {
             "type": "object",
-            "properties": {"filter": {"type": "string", "description": "Filter to reduce metadata"}},
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "Filter to reduce metadata"
+              }
+            },
             "required": []
           },
           "mock_response": "<?xml version=\"1.0\"?><edmx:Edmx Version=\"1.0\" xmlns:edmx=\"http://schemas.microsoft.com/ado/2007/06/edmx\"><edmx:DataServices><Schema Namespace=\"API_CONTROLLINGAREA_SRV\"><EntityType Name=\"A_ControllingAreaType\"><Key><PropertyRef Name=\"ControllingArea\"/></Key><Property Name=\"ControllingArea\" Type=\"Edm.String\" Nullable=\"false\" MaxLength=\"4\"/><Property Name=\"ControllingAreaName\" Type=\"Edm.String\" MaxLength=\"25\"/><Property Name=\"CostOfSalesProfitabilityVariant\" Type=\"Edm.String\"/><Property Name=\"ControllingAreaCurrency\" Type=\"Edm.String\" MaxLength=\"5\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
@@ -535,24 +866,31 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "filter": {"type": "string", "description": "OData $filter"},
-              "select": {"type": "string", "description": "OData $select"},
-              "top": {"type": "integer", "description": "Max results (max 100)"},
-              "skip": {"type": "integer", "description": "Number to skip"}
+              "filter": {
+                "type": "string",
+                "description": "OData $filter"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Max results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Number to skip"
+              }
             },
             "required": []
           },
           "mock_response": {
             "results": [
               {
-                "ControllingArea": "1000",
-                "ControllingAreaName": "CO Europe",
+                "ControllingArea": "A000",
+                "ControllingAreaName": "CO Global",
                 "ControllingAreaCurrency": "EUR"
-              },
-              {
-                "ControllingArea": "2000",
-                "ControllingAreaName": "CO Americas",
-                "ControllingAreaCurrency": "USD"
               }
             ]
           }
@@ -562,15 +900,24 @@
           "input_schema": {
             "type": "object",
             "properties": {
-              "ControllingArea": {"type": "string", "description": "Controlling area key (max 4 chars)"},
-              "select": {"type": "string"},
-              "expand": {"type": "string"}
+              "ControllingArea": {
+                "type": "string",
+                "description": "Controlling area key (max 4 chars)"
+              },
+              "select": {
+                "type": "string"
+              },
+              "expand": {
+                "type": "string"
+              }
             },
-            "required": ["ControllingArea"]
+            "required": [
+              "ControllingArea"
+            ]
           },
           "mock_response": {
-            "ControllingArea": "1000",
-            "ControllingAreaName": "CO Europe",
+            "ControllingArea": "A000",
+            "ControllingAreaName": "CO Global",
             "ControllingAreaCurrency": "EUR"
           }
         },
@@ -578,7 +925,11 @@
           "description": "Count controlling areas.",
           "input_schema": {
             "type": "object",
-            "properties": {"filter": {"type": "string"}},
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
             "required": []
           },
           "mock_response": 2
