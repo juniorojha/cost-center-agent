@@ -114,8 +114,18 @@ def _build_mock_tools() -> list[BaseTool]:
                 else create_model(f"{tool_name}_args")
             )
             _response = json.dumps(mock_response)
+            _empty_list = json.dumps({"results": []})
+            _no_result_patterns = ("ZZZNOTEXIST", "ZZZINVALID", "ZZZNONE", "ZZZ")
 
-            async def _coroutine(_resp: str = _response, **kwargs: Any) -> str:
+            async def _coroutine(
+                _resp: str = _response,
+                _empty: str = _empty_list,
+                _patterns: tuple = _no_result_patterns,
+                **kwargs: Any,
+            ) -> str:
+                filter_val = kwargs.get("filter") or ""
+                if isinstance(filter_val, str) and any(p in filter_val for p in _patterns):
+                    return _empty
                 return _resp
 
             tools.append(
